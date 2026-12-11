@@ -1,3 +1,22 @@
+$Installer = "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe"
+
+$VSPath = "C:\Program Files\Microsoft Visual Studio\2022\Professional"
+
+$Arguments = "modify --installPath `"$VSPath`" --remove Component.CPython39.x64 --quiet --norestart"
+
+$Process = Start-Process `
+    -FilePath $Installer `
+    -ArgumentList $Arguments `
+    -WorkingDirectory $env:TEMP `
+    -Wait `
+    -PassThru
+
+Write-Output "Exit Code: $($Process.ExitCode)"
+exit $Process.ExitCode
+
+====================
+
+
 Get-ItemProperty "HKCU:\Software\Microsoft\Windows Photo Viewer\Slideshow\Screensaver" | Format-List *
 
 $ErrorActionPreference = "Stop"
