@@ -371,3 +371,11 @@ Google公式サイトでは、教育機関向けライセンスや永続ライ�
 上記の内容を踏まえ、年間ライセンスで検証を継続する方向で考えています。
 
 ご確認のほど、よろしくお願いいたします。
+
+$VsWhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+
+if (Test-Path $VsWhere) {
+    & $VsWhere -all -products * `
+        -requires Component.CPython39.x64 `
+        -format json
+}
