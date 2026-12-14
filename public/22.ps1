@@ -1,3 +1,22 @@
+$Source = "C:\System.sav\TWEAKS\Python"
+$Backup = "C:\System.sav\TWEAKS\Python_Disabled"
+
+if ((Test-Path -LiteralPath $Source) -and
+    !(Test-Path -LiteralPath $Backup)) {
+
+    Rename-Item -LiteralPath $Source `
+        -NewName "Python_Disabled" `
+        -ErrorAction Stop
+
+    Write-Output "Python folder renamed successfully."
+
+} else {
+
+    Write-Output "Source missing or backup already exists."
+    exit 1
+}
+=========================
+
 $Installer = "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe"
 
 $VSPath = "C:\Program Files\Microsoft Visual Studio\2022\Professional"
